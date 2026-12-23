@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GETSELLBUY - Get. Sell. Buy.</title><meta name="description" content="GETSELLBUY wholesale and retail marketplace, COD available, sell from home.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='black'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='%23D4AF37' font-family='Georgia'>G</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>body{background:#0A0A0A;color:#fff;font-family:'Plus Jakarta Sans',sans-serif}.serif{font-family:'Cormorant Garamond',serif}.gold{color:#D4AF37}.bg-gold{background:#D4AF37}.card{transition:.3s}.card:hover{transform:translateY(-5px);border-color:#D4AF37}.card img{transition:.5s}.card:hover img{transform:scale(1.07)}input,select{color:#fff}::-webkit-scrollbar{height:6px;width:6px}::-webkit-scrollbar-thumb{background:#D4AF37;border-radius:99px}</style></head>
+<body>
+<header class="fixed top-0 inset-x-0 z-50 bg-black/90 backdrop-blur border-b border-white/10"><div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+<a href="#" class="serif text-2xl font-bold tracking-widest">GET<span class="gold">SELL</span>BUY</a>
+<nav class="hidden md:flex gap-5 text-sm"><a href="#cat">Categories</a><a href="#shop">Shop</a><a href="#sell">Sell From Home</a><a href="#wholesale">Wholesale</a><button onclick="sellerLogin()">Seller Dashboard</button></nav>
+<button onclick="openCart()" class="bg-gold text-black font-bold px-4 py-2 rounded-full text-sm">Cart <span id="badge">0</span></button></div></header>
+
+<section class="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-50">
+<div class="relative px-4 pt-16"><p class="gold tracking-[.35em] text-xs">WHOLESALE AND RETAIL MARKETPLACE</p>
+<h1 class="serif text-6xl md:text-8xl font-bold mt-4">GET. SELL. BUY.</h1>
+<p class="text-zinc-300 mt-4 max-w-xl mx-auto">25 categories, COD for customers, sell from home without stock, wholesale Mixed Box with 30% advance.</p>
+<div class="mt-8 flex gap-3 justify-center flex-wrap"><a href="#shop" class="bg-gold text-black font-bold px-7 py-3 rounded-full">Shop Now</a>
+<button onclick="openJoin('Type 2 - Home Seller')" class="border border-gold gold px-7 py-3 rounded-full font-bold">Become a Seller</button></div>
+<div class="grid grid-cols-4 gap-3 max-w-lg mx-auto mt-10 text-sm"><div><b class="gold text-xl">25</b><br>Categories</div><div><b class="gold text-xl">50+</b><br>Products</div><div><b class="gold text-xl">Rs.60</b><br>TN Courier</div><div><b class="gold text-xl">COD</b><br>Available</div></div></div></section>
+
+<div class="bg-gold text-black font-bold text-center py-2 text-sm tracking-widest">GET WHOLESALE • SELL FROM HOME • BUY WITH COD • EASY RETURN</div>
+
+<section id="cat" class="max-w-7xl mx-auto px-4 py-16"><h2 class="serif text-4xl font-bold">Shop by <span class="gold">Category</span></h2><div id="cats" class="grid grid-cols-2 md:grid-cols-5 gap-4 mt-8"></div></section>
+
+<section id="shop" class="bg-zinc-950 py-16"><div class="max-w-7xl mx-auto px-4"><h2 class="serif text-4xl font-bold">Best <span class="gold">Sellers</span></h2>
+<div class="flex flex-wrap gap-3 mt-6"><input id="q" oninput="render()" placeholder="Search name or GSB101" class="bg-zinc-900 border border-white/15 rounded-full px-5 py-2.5">
+<select id="fcat" onchange="render()" class="bg-zinc-900 border border-white/15 rounded-full px-4 py-2.5"><option>All</option></select>
+<select id="fstock" onchange="render()" class="bg-zinc-900 border border-white/15 rounded-full px-4 py-2.5"><option>All</option><option>Ready Stock</option><option>Supplier Stock 5-7 Days</option><option>Pre-Order</option></select></div>
+<p id="count" class="text-zinc-400 text-sm mt-4"></p><div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5"></div></div></section>
+
+<section id="sell" class="max-w-7xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-8">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&auto=format&fit=crop" class="rounded-3xl h-full min-h-[420px] w-full object-cover border border-yellow-600/40">
+<div class="bg-zinc-900 border border-white/10 rounded-3xl p-6"><p class="gold text-xs tracking-widest">TYPE 2 HOME SELLER</p><h2 class="serif text-4xl font-bold mt-2">Sell From Home</h2>
+<label class="text-sm block mt-6">Monthly Orders <b id="ov" class="gold float-right"></b></label><input id="orders" type="range" min="5" max="200" value="30" oninput="calc()" class="w-full accent-yellow-500">
+<label class="text-sm block mt-4">Selling Price <b id="sv" class="gold float-right"></b></label><input id="sellp" type="range" min="250" max="2500" step="10" value="499" oninput="calc()" class="w-full accent-yellow-500">
+<label class="text-sm block mt-4">Wholesale Price <b id="wv" class="gold float-right"></b></label><input id="wholep" type="range" min="100" max="1800" step="10" value="260" oninput="calc()" class="w-full accent-yellow-500">
+<label class="text-sm block mt-4">Courier</label><select id="courier" onchange="calc()" class="bg-black border border-white/15 rounded-xl px-4 py-2.5 w-full mt-1"><option value="60">Tamil Nadu Rs.60</option><option value="90">Other State Rs.90</option></select>
+<div id="calcOut" class="mt-5 bg-black rounded-2xl p-4 text-sm space-y-1"></div>
+<p class="text-xs text-zinc-400 mt-3">Return charge Rs.60 deducted from seller profit if customer returns.</p>
+<button onclick="openJoin('Type 2 - Home Seller')" class="bg-gold text-black font-bold w-full py-3 rounded-full mt-5">Join Type 2 Seller</button></div></section>
+
+<section class="max-w-7xl mx-auto px-4 pb-16"><h2 class="serif text-4xl font-bold text-center">3 Ways to <span class="gold">Sell</span></h2>
+<div class="grid md:grid-cols-3 gap-5 mt-8" id="ways"></div></section>
+
+<section id="wholesale" class="max-w-7xl mx-auto px-4 pb-16"><div class="relative rounded-3xl overflow-hidden border border-yellow-600/40 p-6 md:p-10">
+<img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=1400&q=80&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-25">
+<div class="relative grid lg:grid-cols-2 gap-8"><div><h2 class="serif text-4xl font-bold">Wholesale Mixed Box</h2>
+<p class="text-zinc-300 mt-3">10 pcs 5% off, 50 pcs 12% off, 100 pcs 20% off. <b class="gold">30% advance, 70% balance on delivery.</b></p>
+<p class="text-xs text-zinc-400 mt-3">Pay 30% advance by UPI after WhatsApp confirmation. Do not pay advance without order confirmation from GETSELLBUY. UPI ID will be shared on WhatsApp.</p></div>
+<div class="bg-black/85 rounded-3xl p-6"><select id="boxcat" onchange="box()" class="bg-zinc-900 border border-white/15 rounded-xl px-4 py-2.5 w-full"><option>All Categories</option></select>
+<label class="text-sm block mt-5">Quantity <b id="bqv" class="gold float-right"></b></label><input id="boxqty" type="range" min="10" max="100" step="5" value="25" oninput="box()" class="w-full accent-yellow-500">
+<div id="boxOut" class="mt-4 text-sm space-y-2"></div>
+<button onclick="openJoin('Type 3 - Wholesale Buyer')" class="bg-gold text-black font-bold w-full py-3 rounded-full mt-5">Request Mixed Box Quote</button></div></div></div></section>
+
+<section class="relative py-20 text-center overflow-hidden"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1600&q=80&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30">
+<div class="relative"><h2 class="serif text-5xl font-bold">Grand Sale</h2><div id="cd" class="flex gap-3 justify-center mt-6 text-2xl font-bold"></div><a href="#shop" class="inline-block bg-gold text-black font-bold px-7 py-3 rounded-full mt-7">Shop Sale</a></div></section>
+
+<section class="max-w-7xl mx-auto px-4 py-16"><h2 class="serif text-4xl font-bold">Follow Our Store</h2><p class="gold text-sm mt-1">@getsellbuy.shop</p><div id="insta" class="grid grid-cols-2 md:grid-cols-6 gap-3 mt-6"></div></section>
+
+<footer class="border-t border-yellow-600/30 py-12"><div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8 text-sm">
+<div><div class="serif text-3xl font-bold">GET<span class="gold">SELL</span>BUY</div><p class="text-zinc-400 mt-2">Chennai, Tamil Nadu, India<br>Mon-Sat 10 AM - 7 PM</p></div>
+<div><b class="gold">Quick Links</b><br><a href="#shop">Buy</a><br><a href="#sell">Sell From Home</a><br><a href="#wholesale">Wholesale</a><br><button onclick="sellerLogin()">Seller Login</button><br><button onclick="adminLogin()" class="text-zinc-500">Admin</button></div>
+<div><b class="gold">Connect</b><br>WhatsApp: <a class="gold" href="https://wa.me/919345626942" target="_blank">9345626942</a><br>Instagram Shop: @getsellbuy.shop<br>Instagram Business: @getsellbuy.business</div>
+<div><b class="gold">Policies</b><br><button onclick="policy('return')">Return Policy</button><br><button onclick="policy('privacy')">Privacy Policy</button><br><button onclick="policy('terms')">Terms</button><br><button onclick="policy('cod')">How COD Works</button><br><button onclick="policy('wholesale')">Wholesale Advance Rule</button></div></div>
+<p class="text-center text-zinc-500 text-xs mt-10">© 2026 GETSELLBUY. All rights reserved.</p></footer>
+
+<a href="https://wa.me/919345626942?text=Hello%20GETSELLBUY%2C%20I%20have%20a%20question." target="_blank" class="fixed bottom-5 right-5 z-[90] bg-green-500 text-white font-bold px-5 py-3.5 rounded-full shadow-2xl">WhatsApp</a>
+<div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[120] bg-black border border-yellow-500 px-5 py-3 rounded-full text-sm hidden"></div>
+
+<div id="modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4"><div class="absolute inset-0 bg-black/85" onclick="closeM()"></div><div id="mbox" class="relative bg-zinc-950 border border-yellow-600/40 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6"></div></div>
+
+<div id="cartBox" class="fixed inset-0 z-[100] hidden"><div class="absolute inset-0 bg-black/80" onclick="closeCart()"></div>
+<div class="absolute right-0 top-0 h-full w-full max-w-md bg-zinc-950 border-l border-yellow-600/40 p-5 overflow-y-auto">
+<div class="flex justify-between"><h3 class="serif text-3xl font-bold">Your Cart</h3><button onclick="closeCart()" class="text-2xl">×</button></div>
+<div id="cartItems" class="space-y-3 mt-5"></div>
+<label class="text-sm block mt-5">Delivery</label><select id="region" onchange="renderCart()" class="bg-zinc-900 border border-white/15 rounded-xl px-4 py-2.5 w-full"><option value="TN">Tamil Nadu</option><option value="OTHER">Other State</option></select>
+<label class="flex justify-between bg-zinc-900 rounded-xl p-3 mt-3 text-sm"><span><input id="cod" type="checkbox" checked onchange="renderCart()" class="accent-yellow-500"> Cash on Delivery</span><b class="gold">+Rs.30</b></label>
+<div id="cartOut" class="text-sm mt-4 space-y-1"></div>
+<input id="cname" placeholder="Your Name" class="bg-zinc-900 border border-white/15 rounded-xl px-4 py-2.5 w-full mt-4">
+<input id="caddr" placeholder="Delivery Address / City" class="bg-zinc-900 border border-white/15 rounded-xl px-4 py-2.5 w-full mt-2">
+<button onclick="orderWA()" class="bg-gold text-black font-bold w-full py-3.5 rounded-full mt-4">Order on WhatsApp</button></div></div>
+
+<script>
+const PHONE="919345626942";
+const CATS=["Gadgets","Mobile Accessories","Men Fashion","Women Fashion","Kids and Toys","Footwear","Home and Kitchen","Home Decor","Beauty","Jewellery and Accessories","Bags","Stationery","Sports","Auto Accessories","Tools and Hardware","Electrical","Grocery","Health","Baby Products","Pet Products","Garden","Cleaning","Festival and Gifts","Furniture and Home Textile","Computer"];
+const IMGS=["photo-1519389950473-47ba0277781c","photo-1511707171634-5f897ff02aa9","photo-1617137968427-85924c800a22","photo-1583391733956-3750e0ff4e8b","photo-1558877385-81a1c7e67d72","photo-1542291026-7eec264c27ff","photo-1556911220-bff31c812dba","photo-1513519245088-0e12902e5a38","photo-1596462502278-27bfdc403348","photo-1515562141207-7a88fb7ce338","photo-1548036328-c9fa89d128fa","photo-1513542789411-b6a5d4f31634","photo-1517836357463-d25dfeac3438","photo-1492144534655-ae79c964c9d7","photo-1504148455328-c376907d081c","photo-1558494949-ef010cbdcc31","photo-1542838132-92c53300491e","photo-1505751172876-fa1923c5c528","photo-1515488042361-ee00e0ddd4e4","photo-1583337130417-3346a1be7dee","photo-1416879595882-3373a0480b5b","photo-1581578731548-c64695cc6952","photo-1513885535751-8b9238bd345a","photo-1555041469-a586c61ea9bc","photo-1496181133206-80ce9b88a853"];
+const NAMES=[["Portable Mini Fan USB","Smart LED Desk Clock"],["Pro Wireless Earbuds ANC","Magnetic Powerbank"],["Luxury Cotton T-Shirt","Slim Fit Formal Shirt"],["Silk Saree","Embroidered Kurti"],["Wooden Puzzle Set","Plush Teddy Bear"],["Running Sneakers","Leather Loafers"],["Kitchen Organizer Rack","Glass Storage Jars"],["Ceramic Flower Vase","Golden Wall Mirror"],["Matte Lipstick Set","Vitamin C Serum"],["Gold Plated Necklace","Chronograph Watch"],["Leather Tote Bag","Travel Backpack 30L"],["Leatherette Journal","Fountain Pen"],["Pro Yoga Mat","Adjustable Dumbbell"],["Car Mobile Mount","Cordless Car Vacuum"],["Screwdriver Kit","Digital Measuring Tape"],["Smart Power Strip","Emergency LED Bulb"],["Organic Honey 500g","Roasted Almonds 500g"],["Infrared Thermometer","Memory Foam Pillow"],["Baby Swaddle Set","Silicone Feeding Bowl"],["Pet Bed Cushion","Pet Grooming Brush"],["Ceramic Planter Pot","Garden Spray Can"],["Spin Floor Mop","Microfiber Cloth Pack"],["Scented Candle Gift Box","Brass Diya Set"],["Velvet Cushion Covers","King Cotton Bedsheet"],["RGB Gaming Keyboard","Wireless Mouse"]];
+const img=id=>`https://images.unsplash.com/${id}?w=800&q=80&auto=format&fit=crop`;
+let products=[];CATS.forEach((c,i)=>NAMES[i].forEach((n,j)=>{let price=299+((i*37+j*151)%900);let whole=Math.round(price*.6);products.push({code:"GSB"+(101+i*2+j),name:n,cat:c,img:img(IMGS[(i+j*7)%25]),price,old:price*2,whole,buy:Math.round(price*.38),min:Math.round(price*.85),max:Math.round(price*1.2),weight:180+((i*53+j*120)%800),stockQty:(i+j)%9===0?8:25,stock:j?"Supplier Stock 5-7 Days":"Ready Stock",rating:(4.5+((i+j)%5)/10).toFixed(1),store:"GSB Direct",supplier:"Hidden Supplier",city:"India"})}));
+products[0].price=349;products[0].whole=200;products[0].buy=110;products[2].price=599;products[2].whole=300;products[2].buy=200;
+let cart=JSON.parse(localStorage.getItem("gsb_cart")||"[]");
+const $=id=>document.getElementById(id),rs=n=>"Rs."+Number(n).toLocaleString("en-IN");
+function toast(m){$("toast").textContent=m;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2800)}
+function openM(h){$("mbox").innerHTML=h;$("modal").classList.remove("hidden");$("modal").classList.add("flex")}
+function closeM(){$("modal").classList.add("hidden");$("modal").classList.remove("flex")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeM();closeCart()}});
+
+$("cats").innerHTML=CATS.map((c,i)=>`<button onclick="pickCat('${c}')" class="card relative h-36 rounded-2xl overflow-hidden border border-white/10 text-left"><img loading="lazy" src="${img(IMGS[i])}" class="absolute inset-0 w-full h-full object-cover"><span class="absolute inset-0 bg-gradient-to-t from-black via-black/30"></span><span class="absolute bottom-3 left-3 font-bold">${c}</span></button>`).join("");
+CATS.forEach(c=>{$("fcat").innerHTML+=`<option>${c}</option>`;$("boxcat").innerHTML+=`<option>${c}</option>`});
+function pickCat(c){$("fcat").value=c;render();$("shop").scrollIntoView({behavior:"smooth"})}
+function render(){let q=$("q").value.toLowerCase(),c=$("fcat").value,s=$("fstock").value;let list=products.filter(p=>(!q||p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(c==="All"||p.cat===c)&&(s==="All"||p.stock===s));
+$("count").textContent="Showing "+list.length+" products";
+$("grid").innerHTML=list.map(p=>`<div class="card bg-black border border-white/10 rounded-3xl overflow-hidden"><div class="relative h-56 overflow-hidden cursor-pointer" onclick="quick('${p.code}')"><img loading="lazy" src="${p.img}" onerror="this.src='${img(IMGS[0])}'" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-gold text-black text-xs font-bold px-2 py-1 rounded-full">50% OFF</span><span class="absolute top-3 right-3 bg-black/80 text-xs px-2 py-1 rounded-full">${p.code}</span><span class="absolute bottom-3 left-3 bg-emerald-900 text-emerald-200 text-xs px-2 py-1 rounded-full">${p.stock}</span></div>
+<div class="p-4"><div class="flex justify-between text-xs text-zinc-400"><span>${p.cat}</span><span class="gold">★ ${p.rating}</span></div><h3 class="serif text-xl font-bold mt-1">${p.name}</h3><p class="text-xs text-zinc-500">${p.store} • ${p.weight}g ${p.stockQty<15?`• <span class="text-red-400 font-bold">Only ${p.stockQty} Left</span>`:""}</p>
+<p class="mt-2"><b class="gold text-xl">${rs(p.price)}</b> <s class="text-zinc-500 text-sm">${rs(p.old)}</s></p>
+<div class="grid grid-cols-3 gap-2 mt-4"><button onclick="quick('${p.code}')" class="border border-white/20 rounded-full py-2 text-xs">Quick View</button><button onclick="shareP('${p.code}')" class="border border-yellow-600 gold rounded-full py-2 text-xs">Share</button><button onclick="addCart('${p.code}')" class="bg-gold text-black font-bold rounded-full py-2 text-xs">Add Cart</button></div></div></div>`).join("")||"<p>No products found.</p>"}
+function quick(code){let p=products.find(x=>x.code===code);openM(`<button onclick="closeM()" class="float-right text-2xl">×</button><div class="grid md:grid-cols-2 gap-5"><img src="${p.img}" class="rounded-2xl h-80 w-full object-cover"><div><p class="gold text-xs tracking-widest">${p.cat} • ${p.code}</p><h3 class="serif text-3xl font-bold mt-1">${p.name}</h3><p class="mt-3"><b class="gold text-3xl">${rs(p.price)}</b> <s class="text-zinc-500">${rs(p.old)}</s></p><div class="bg-zinc-900 rounded-2xl p-4 text-sm mt-4 space-y-1"><p>Weight: <b>${p.weight}g</b></p><p>Stock: <b class="gold">${p.stock} (${p.stockQty} pcs)</b></p><p>Store: <b>${p.store}</b></p><p>Rating: <b class="gold">★ ${p.rating}</b></p></div><p class="text-xs text-zinc-400 mt-4">COD available +Rs.30. TN Courier Rs.60, Other State Rs.90. Packing photo sent on WhatsApp.</p><div class="grid grid-cols-3 gap-2 mt-5"><button onclick="addCart('${p.code}');closeM()" class="bg-gold text-black font-bold rounded-full py-3 text-xs">Add Cart</button><button onclick="quickOrder('${p.code}')" class="border border-yellow-600 gold rounded-full py-3 text-xs">WhatsApp Order</button><button onclick="shareP('${p.code}')" class="border border-white/25 rounded-full py-3 text-xs">Share</button></div></div></div>`)}
+function shareP(code){let p=products.find(x=>x.code===code);window.open("https://wa.me/?text="+encodeURIComponent(`GETSELLBUY Product\n${p.name} (${p.code})\nPrice: ${rs(p.price)}\nCOD Available\nOrder: https://wa.me/${PHONE}`),"_blank")}
+function orderId(){let n=Number(localStorage.getItem("gsb_order")||1000)+1;localStorage.setItem("gsb_order",n);return "GSB-ORD-"+n}
+function quickOrder(code){let p=products.find(x=>x.code===code);let msg=`New GETSELLBUY Order\nOrder ID: ${orderId()}\n${p.name} (${p.code}) x1\nPrice: ${rs(p.price)}\nWeight: ${p.weight}g\nCOD Available`;window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank")}
+
+function calc(){let o=+$("orders").value,s=+$("sellp").value,w=+$("wholep").value,c=+$("courier").value,p=s-w-c-30;$("ov").textContent=o+" Orders";$("sv").textContent=rs(s);$("wv").textContent=rs(w);
+$("calcOut").innerHTML=`<p class="flex justify-between"><span>Selling Price</span><b>${rs(s)}</b></p><p class="flex justify-between"><span>Wholesale Price</span><b>-${rs(w)}</b></p><p class="flex justify-between"><span>Courier</span><b>-${rs(c)}</b></p><p class="flex justify-between"><span>COD Charge</span><b>-Rs.30</b></p><p class="flex justify-between border-t border-white/10 pt-2 ${p<0?"text-red-400":""}"><span>Net Profit / Order ${p<0?"(Price too low)":""}</span><b class="${p<0?"":"gold"}">${rs(p)}</b></p><p class="flex justify-between"><span>Monthly Profit</span><b class="gold text-lg">${rs(p*o)}</b></p>`}
+$("ways").innerHTML=[["Type 1","Normal Seller","List your own stock and courier yourself.",IMGS[2]],["Type 2","Home Seller","No stock. We pack and courier to your customer.",IMGS[0]],["Type 3","Wholesale Buyer","Bulk Mixed Box for your shop, 30% advance.",IMGS[13]]].map(x=>`<div class="card bg-zinc-900 border border-white/10 rounded-3xl overflow-hidden"><img src="${img(x[3])}" class="h-48 w-full object-cover"><div class="p-5"><p class="gold text-xs tracking-widest">${x[0]}</p><h3 class="serif text-2xl font-bold">${x[1]}</h3><p class="text-zinc-400 text-sm mt-2">${x[2]}</p><button onclick="openJoin('${x[0]} - ${x[1]}')" class="border border-yellow-600 gold font-bold rounded-full px-5 py-2.5 mt-4 text-sm">Apply</button></div></div>`).join("");
+function box(){let c=$("boxcat").value,q=+$("boxqty").value;let list=c==="All Categories"?products:products.filter(p=>p.cat===c);let avg=Math.round(list.reduce((a,p)=>a+p.whole,0)/list.length);let disc=q>=100?.20:q>=50?.12:.05;let total=Math.round(q*avg*(1-disc)),adv=Math.round(total*.3);$("bqv").textContent=q+" Pcs";
+$("boxOut").innerHTML=`<p class="flex justify-between"><span>Average wholesale / piece</span><b>${rs(avg)}</b></p><p class="flex justify-between"><span>Discount</span><b class="text-emerald-400">${disc*100}% OFF</b></p><p class="flex justify-between"><span>Total</span><b>${rs(total)}</b></p><p class="flex justify-between gold"><span>30% Advance</span><b>${rs(adv)}</b></p><p class="flex justify-between"><span>70% Balance on Delivery</span><b>${rs(total-adv)}</b></p>`}
+
+function addCart(code){let p=products.find(x=>x.code===code),e=cart.find(x=>x.code===code);if(e)e.qty++;else cart.push({code:p.code,name:p.name,price:p.price,img:p.img,weight:p.weight,qty:1});saveCart();toast(p.name+" added to cart")}
+function saveCart(){localStorage.setItem("gsb_cart",JSON.stringify(cart));$("badge").textContent=cart.reduce((a,i)=>a+i.qty,0);renderCart()}
+function openCart(){$("cartBox").classList.remove("hidden");renderCart()}function closeCart(){$("cartBox").classList.add("hidden")}
+function qty(code,d){let i=cart.find(x=>x.code===code);i.qty+=d;if(i.qty<1)cart=cart.filter(x=>x.code!==code);saveCart()}
+function courierCharge(w){let tn=$("region").value==="TN";if(w<=500)return tn?60:90;if(w<=1000)return tn?100:130;return (tn?100:130)+Math.ceil((w-1000)/500)*40}
+function cartTotals(){let sub=cart.reduce((a,i)=>a+i.price*i.qty,0),w=cart.reduce((a,i)=>a+i.weight*i.qty,0),cour=cart.length?courierCharge(w):0,cod=cart.length&&$("cod").checked?30:0;return{sub,w,cour,cod,total:sub+cour+cod}}
+function renderCart(){$("cartItems").innerHTML=cart.map(i=>`<div class="flex gap-3 bg-zinc-900 rounded-2xl p-3"><img src="${i.img}" class="w-16 h-16 rounded-xl object-cover"><div class="flex-1"><p class="gold text-xs">${i.code}</p><b class="text-sm">${i.name}</b><p class="gold text-sm">${rs(i.price)} • ${i.weight}g</p><div class="flex gap-2 mt-1"><button onclick="qty('${i.code}',-1)" class="border border-white/20 rounded-full w-6">-</button><span>${i.qty}</span><button onclick="qty('${i.code}',1)" class="border border-white/20 rounded-full w-6">+</button></div></div></div>`).join("")||"<p class='text-zinc-400 text-center py-10'>Cart is empty</p>";
+let t=cartTotals();$("cartOut").innerHTML=`<p class="flex justify-between"><span>Subtotal</span><b>${rs(t.sub)}</b></p><p class="flex justify-between"><span>Total Weight</span><b>${t.w}g</b></p><p class="flex justify-between"><span>Courier</span><b>${rs(t.cour)}</b></p><p class="flex justify-between"><span>COD</span><b>${rs(t.cod)}</b></p><p class="flex justify-between border-t border-white/10 pt-2 text-lg"><span>Total</span><b class="gold">${rs(t.total)}</b></p>`}
+function orderWA(){if(!cart.length)return toast("Cart is empty");let t=cartTotals();let msg=`New GETSELLBUY Order\nOrder ID: ${orderId()}\nName: ${$("cname").value||"Customer"}\nAddress: ${$("caddr").value||"Not provided"}\n\n`+cart.map(i=>`${i.name} (${i.code}) x${i.qty} = ${rs(i.price*i.qty)}`).join("\n")+`\n\nWeight: ${t.w}g\nCourier: ${rs(t.cour)}\nCOD: ${rs(t.cod)}\nTotal: ${rs(t.total)}`;window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank")}
+
+function openJoin(type){openM(`<button onclick="closeM()" class="float-right text-2xl">×</button><h3 class="serif text-3xl font-bold">Become a Seller</h3><form onsubmit="submitJoin(event)" class="space-y-3 mt-5">
+<input id="jn" required placeholder="Full Name" class="bg-zinc-900 border border-white/15 rounded-xl px-4 py-3 w-full"><input id="jp" required placeholder="Phone / WhatsApp" class="bg-zinc-900 border border-white/15 rounded-xl px-4 py-3 w-full"><input id="jc" required placeholder="City" class="bg-zinc-900 border border-white/15 rounded-xl px-4 py-3 w-full">
+<select id="jt" class="bg-zinc-900 border border-white/15 rounded-xl px-4 py-3 w-full"><option>Type 1 - Normal Seller</option><option>Type 2 - Home Seller</option><option>Type 3 - Wholesale Buyer</option></select>
+<button class="bg-gold text-black font-bold w-full py-3.5 rounded-full">Submit Application</button></form>`);$("jt").value=[...$("jt").options].some(o=>o.value===type)?type:"Type 2 - Home Seller"}
+function submitJoin(e){e.preventDefault();let n=Number(localStorage.getItem("gsb_seller")||100)+1;localStorage.setItem("gsb_seller",n);let id="GSB-SELLER-"+n;let app={id,name:$("jn").value,phone:$("jp").value,city:$("jc").value,type:$("jt").value};let apps=JSON.parse(localStorage.getItem("gsb_apps")||"[]");apps.unshift(app);localStorage.setItem("gsb_apps",JSON.stringify(apps));closeM();toast("Application saved: "+id);
+window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(`New Seller Application\nID: ${id}\nName: ${app.name}\nPhone: ${app.phone}\nCity: ${app.city}\nType: ${app.type}`)}`,"_blank")}
+
+function sellerLogin(){openM(`<button onclick="closeM()" class="float-right text-2xl">×</button><h3 class="serif text-3xl font-bold">Seller Login</h3><p class="text-zinc-400 text-sm mt-2">Demo OTP: 1234</p><input id="otp" placeholder="Enter OTP" class="bg-zinc-900 border border-white/15 rounded-xl px-4 py-3 w-full mt-5"><button onclick="checkOtp()" class="bg-gold text-black font-bold w-full py-3.5 rounded-full mt-3">Open Dashboard</button>`)}
+function checkOtp(){if($("otp").value!=="1234")return toast("Wrong OTP");dashboard()}
+function dashboard(){openM(`<button onclick="closeM()" class="float-right text-2xl">×</button><h3 class="serif text-3xl font-bold">Seller Dashboard</h3><div class="grid grid-cols-3 gap-3 mt-5 text-center"><div class="bg-zinc-900 rounded-2xl p-4"><p class="text-xs text-zinc-400">Wallet</p><b class="gold text-xl">Rs.4,850</b></div><div class="bg-zinc-900 rounded-2xl p-4"><p class="text-xs text-zinc-400">Orders</p><b class="text-xl">12</b></div><div class="bg-zinc-900 rounded-2xl p-4"><p class="text-xs text-zinc-400">Delivered</p><b class="text-emerald-400 text-xl">48</b></div></div>
+<div class="overflow-x-auto mt-5"><table class="w-full text-xs"><tr class="gold text-left"><th class="p-2">Product</th><th>Wholesale</th><th>Min</th><th>Max</th><th>Your Price</th><th>Profit</th><th></th></tr>
+${products.slice(0,6).map(p=>`<tr class="border-t border-white/10"><td class="p-2 flex items-center gap-2"><img src="${p.img}" class="w-9 h-9 rounded-lg object-cover">${p.name}</td><td>${rs(p.whole)}</td><td>${rs(p.min)}</td><td>${rs(p.max)}</td><td><input value="${p.price}" onchange="priceCheck(this,${p.min},${p.max},${p.whole})" class="bg-zinc-900 border border-white/15 rounded-lg px-2 py-1.5 w-20"></td><td class="text-emerald-400 font-bold">${rs(p.price-p.whole-90)}</td><td><button onclick="shareP('${p.code}')" class="gold underline">Share</button></td></tr>`).join("")}</table></div><p class="text-xs text-zinc-500 mt-3">Profit shown after courier Rs.60 + COD Rs.30. Buying price and supplier are hidden.</p>`)}
+function priceCheck(el,min,max,whole){let v=+el.value;if(v<min||v>max){el.style.borderColor="red";toast("Price must be between "+rs(min)+" and "+rs(max))}else{el.style.borderColor="#D4AF37";toast("Profit: "+rs(v-whole-90))}}
+
+function adminLogin(){let p=prompt("Admin Password");if(p!=="1234")return toast("Wrong password");let apps=JSON.parse(localStorage.getItem("gsb_apps")||"[]");
+openM(`<button onclick="closeM()" class="float-right text-2xl">×</button><h3 class="serif text-3xl font-bold">Admin Panel</h3><p class="text-xs text-zinc-500">Demo view - real admin needs secure server.</p>
+<h4 class="gold font-bold mt-5">Seller Applications</h4>${apps.map(a=>`<p class="bg-zinc-900 rounded-xl p-3 text-sm mt-2"><b>${a.id}</b> ${a.name} (${a.type}) - ${a.city} - ${a.phone}</p>`).join("")||"<p class='text-zinc-400 text-sm mt-2'>No applications yet.</p>"}
+<div class="overflow-x-auto mt-5"><table class="w-full text-xs"><tr class="gold text-left"><th class="p-2">Code</th><th>Product</th><th>Buy Hidden</th><th>Wholesale</th><th>Customer</th><th>Margin</th><th>Supplier</th></tr>
+${products.map(p=>`<tr class="border-t border-white/10"><td class="p-2 gold">${p.code}</td><td>${p.name}</td><td class="text-red-400 font-bold">${rs(p.buy)}</td><td>${rs(p.whole)}</td><td>${rs(p.price)}</td><td class="text-emerald-400 font-bold">${rs(p.price-p.buy)}</td><td>${p.supplier}, ${p.city}</td></tr>`).join("")}</table></div>`)}
+
+function policy(k){let t={return:["Return Policy","Damaged or wrong product: inform within 3 days with photo on WhatsApp. Return charge Rs.60. Product must be unused with packing."],
+privacy:["Privacy Policy","Your name, phone and address are used only for order delivery and seller support. We do not sell your data."],
+terms:["Terms","Prices and stock may change. Order is confirmed only after WhatsApp confirmation from GETSELLBUY."],
+cod:["How COD Works","Cash on Delivery: pay when product reaches your home. COD charge Rs.30 plus courier charge."],
+wholesale:["Wholesale Advance Rule","Wholesale bulk order: 30% advance to confirm, 70% balance on delivery. Pay advance by UPI only after WhatsApp confirmation."]}[k];
+openM(`<button onclick="closeM()" class="float-right text-2xl">×</button><h3 class="serif text-3xl font-bold">${t[0]}</h3><p class="text-zinc-300 mt-4 leading-relaxed">${t[1]}</p>`)}
+
+$("insta").innerHTML=[0,5,9,10,8,3].map(i=>`<a href="https://instagram.com/getsellbuy.shop" target="_blank" class="card relative aspect-square rounded-2xl overflow-hidden border border-white/10"><img loading="lazy" src="${img(IMGS[i])}" class="w-full h-full object-cover"></a>`).join("");
+function cd(){let end=new Date("2026-12-31T23:59:59+05:30"),d=Math.max(0,end-Date.now());let a=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60],l=["Days","Hours","Mins","Secs"];$("cd").innerHTML=a.map((v,i)=>`<div class="bg-black/80 border border-yellow-600/50 rounded-2xl px-4 py-3 min-w-[72px]"><span class="gold">${String(v).padStart(2,"0")}</span><div class="text-[10px] text-zinc-400 tracking-widest">${l[i]}</div></div>`).join("")}
+render();calc();box();saveCart();cd();setInterval(cd,1000);
+</script><script>
+async function sendData(type,data){try{await fetch("/api/"+type,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})}catch(e){}}
+const _orderWA=orderWA;
+orderWA=async function(){await sendData("orders",{name:document.getElementById("cname").value,address:document.getElementById("caddr").value,cart:JSON.parse(localStorage.getItem("gsb_cart")||"[]"),total:document.getElementById("cartOut").innerText});_orderWA()};
+const _submitJoin=submitJoin;
+submitJoin=async function(e){e.preventDefault();await sendData("sellers",{name:document.getElementById("jn").value,phone:document.getElementById("jp").value,city:document.getElementById("jc").value,type:document.getElementById("jt").value});_submitJoin(e)};
+</script></body></html>
